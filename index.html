@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khóa học Lập trình MATLAB • Từ cơ bản đến ứng dụng</title>
+  <meta name="description" content="Khóa học lập trình MATLAB cho sinh viên, kỹ sư và nhà nghiên cứu: ma trận, vẽ đồ thị, xử lý dữ liệu, thuật toán, App Designer, Simulink, mini-projects." />
+  <meta name="author" content="Khoa Hàng không vũ trụ" />
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --panel:#121a2b;
+      --ink:#eaf2ff;
+      --muted:#a8b3cf;
+      --brand:#66e4a6;
+      --brand2:#7ac6ff;
+      --warn:#ffd166;
+      --danger:#ff6b6b;
+      --ok:#95f9c3;
+      --shadow:0 12px 35px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink); background: radial-gradient(1200px 600px at 80% -10%, #0f1a33 0%, transparent 60%) ,
+               radial-gradient(1200px 600px at 20% -10%, #18233f 0%, transparent 60%), var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--brand)}
+    .container{max-width:1150px; margin:0 auto; padding:24px}
+    header.hero{position:relative; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.08)}
+    .hero-inner{display:grid; gap:28px; grid-template-columns:1.1fr .9fr; align-items:center; padding:64px 24px}
+    .badge{display:inline-flex; gap:8px; align-items:center; font-weight:600; font-size:14px; color:#02150d; background:linear-gradient(135deg, var(--brand), #c9ffd8); padding:8px 12px; border-radius:999px}
+    h1{font-size:42px; line-height:1.15; margin:12px 0 10px 0}
+    .lead{font-size:18px; color:var(--muted)}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+    .btn{padding:12px 18px; border-radius:12px; background:var(--brand); color:#022012; border:none; font-weight:700; cursor:pointer; box-shadow:var(--shadow)}
+    .btn.alt{background:#1e2a45; color:var(--ink); border:1px solid rgba(255,255,255,.08)}
+    .hero-visual{position:relative; padding:24px}
+    .card{background:linear-gradient(180deg, #0f1729, #0b1220); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .terminal{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; color:#d1ffe6; padding:18px; min-height:260px}
+    .term-title{color:#96e6ff; font-weight:700; margin-bottom:8px}
+    .term-line{opacity:.95}
+    .grid{display:grid; gap:16px}
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+    section{padding:38px 24px}
+    section h2{font-size:28px; margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; border:1px solid rgba(255,255,255,.12); padding:6px 10px; border-radius:999px; color:var(--muted)}
+
+    .feature{display:flex; gap:14px; align-items:flex-start; padding:12px}
+    .feature i{width:28px; height:28px; border-radius:8px; background:#16233d; display:inline-grid; place-items:center; font-style:normal; color:var(--brand2); font-size:16px}
+
+    .course-card{padding:18px}
+    .course-card h3{margin:6px 0 8px}
+    .meta{display:flex; gap:10px; flex-wrap:wrap}
+    .tag{background:#142034; color:#cfe6ff; border:1px solid rgba(255,255,255,.08); padding:4px 10px; border-radius:999px; font-size:12px}
+
+    details{background:#0d1526; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:12px 14px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+    .kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .kpi .item{padding:18px; background:#0e1830; border:1px solid rgba(255,255,255,.08); border-radius:12px; text-align:center}
+    .big{font-size:28px; font-weight:800}
+
+    .table{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px; border:1px solid rgba(255,255,255,.08)}
+    .table th, .table td{padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.06)}
+    .table th{text-align:left; color:#b9d4ff; background:#0e1933}
+    .table tr:last-child td{border-bottom:none}
+
+    .notice{padding:12px 16px; border:1px dashed rgba(255,255,255,.25); border-radius:12px; background:#0a1428}
+    footer{padding:36px 24px; border-top:1px solid rgba(255,255,255,.08); color:var(--muted)}
+
+    .search{display:flex; gap:10px; margin-top:10px}
+    .search input{flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#0b1428; color:var(--ink)}
+    .search button{padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#122143; color:var(--ink)}
+
+    .enroll{display:grid; grid-template-columns:1.1fr .9fr; gap:16px}
+    @media(max-width:900px){.enroll{grid-template-columns:1fr}}
+    form .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media(max-width:700px){form .row{grid-template-columns:1fr}}
+    input, select, textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#0b1428; color:var(--ink)}
+    label{font-weight:600; font-size:14px}
+  </style>
+</head>
+<body>
+  <!-- HEADER / HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">🎯 Khóa học thực chiến · MATLAB</span>
+        <h1>Lập trình MATLAB<br/>Từ Cơ Bản đến Ứng Dụng</h1>
+        <p class="lead">Học theo lộ trình sáng – dễ – nhanh: ma trận &amp; đồ thị, xử lý dữ liệu, thuật toán, tối ưu, App Designer, Simulink. Làm project cuối khóa để đưa MATLAB vào công việc nghiên cứu &amp; kỹ thuật.</p>
+        <div class="cta">
+          <a class="btn" href="#dang-ky">Đăng ký ngay</a>
+          <a class="btn alt" href="#chuong-trinh">Xem chương trình</a>
+        </div>
+        <div class="meta" style="margin-top:14px">
+          <span class="pill">⏱ 24–36 giờ</span>
+          <span class="pill">👨‍🏫 Hướng dẫn trực tiếp + tài liệu</span>
+          <span class="pill">💻 Bài tập có lời giải</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card terminal">
+          <div class="term-title">MATLAB Live Script — demo</div>
+          <div class="term-line">% Xử lý và vẽ tín hiệu</div>
+          <div class="term-line">t = 0:0.001:1; f = 5; x = sin(2*pi*f*t) + 0.3*randn(size(t));</div>
+          <div class="term-line">plot(t, x); grid on; xlabel('t (s)'); ylabel('x'); title('Siny + nhiễu');</div>
+          <div class="term-line">% Phân tích nhanh</div>
+          <div class="term-line">X = fft(x); P = abs(X).^2; % phổ công suất</div>
+          <div class="term-line">[~, k] = max(P(1:floor(end/2))); f0 = (k-1)/max(t);</div>
+          <div class="term-line">disp(["Tần số trội (ước lượng):", f0])</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ĐỐI TƯỢNG / MỤC TIÊU -->
+  <section id="muc-tieu" class="container">
+    <h2>Học xong bạn làm được gì?</h2>
+    <div class="grid grid-3">
+      <div class="card course-card">
+        <div class="feature"><i>Σ</i><div>
+          <h3>Tư duy ma trận &amp; vector</h3>
+          <p class="muted">Nắm vững thao tác với mảng/ma trận, indexing, vector hóa để tăng tốc tính toán.</p>
+        </div></div>
+      </div>
+      <div class="card course-card">
+        <div class="feature"><i>📈</i><div>
+          <h3>Trực quan hoá dữ liệu</h3>
+          <p class="muted">Vẽ 2D/3D, subplot, animation; xuất ảnh/báo cáo chất lượng xuất bản.</p>
+        </div></div>
+      </div>
+      <div class="card course-card">
+        <div class="feature"><i>🧪</i><div>
+          <h3>Xử lý &amp; phân tích tín hiệu</h3>
+          <p class="muted">Lọc, FFT, đặc trưng; áp dụng cho đo đạc, dao động, điều khiển, cơ điện tử.</p>
+        </div></div>
+      </div>
+      <div class="card course-card">
+        <div class="feature"><i>⚙️</i><div>
+          <h3>Lập trình &amp; thuật toán</h3>
+          <p class="muted">Script, function, if/for/while, lập trình hướng đối tượng, tối ưu hoá.</p>
+        </div></div>
+      </div>
+      <div class="card course-card">
+        <div class="feature"><i>🧩</i><div>
+          <h3>Xây app với App Designer</h3>
+          <p class="muted">Thiết kế GUI, callback, tương tác trực quan để chia sẻ công cụ nội bộ.</p>
+        </div></div>
+      </div>
+      <div class="card course-card">
+        <div class="feature"><i>🔗</i><div>
+          <h3>Mô phỏng với Simulink</h3>
+          <p class="muted">Mô hình hoá khối, mô phỏng động lực học hệ một cách trực quan.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="container">
+    <div class="kpi">
+      <div class="item"><div class="big">24–36h</div><div class="muted">tùy lộ trình</div></div>
+      <div class="item"><div class="big">8+ dự án</div><div class="muted">mini-project cuối buổi</div></div>
+      <div class="item"><div class="big">100%</div><div class="muted">thực hành</div></div>
+      <div class="item"><div class="big">1 chứng chỉ</div><div class="muted">hoàn thành khóa</div></div>
+    </div>
+  </section>
+
+  <!-- CHƯƠNG TRÌNH -->
+  <section id="chuong-trinh" class="container">
+    <h2>Chương trình học</h2>
+    <p class="muted">Lộ trình đề xuất 8 buổi (mỗi buổi 3–4 giờ). Có thể tuỳ biến theo yêu cầu.</p>
+    <div class="grid grid-2">
+      <div class="card" style="padding:18px">
+        <table class="table" aria-label="Syllabus">
+          <thead>
+            <tr><th>Buổi</th><th>Chủ đề</th><th>Kết quả</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Nhập môn MATLAB, Workspace, Live Script</td><td>Thành thạo thao tác cơ bản, script đầu tiên</td></tr>
+            <tr><td>2</td><td>Mảng/ma trận, indexing, vectorization</td><td>Viết code chạy nhanh, rõ ràng</td></tr>
+            <tr><td>3</td><td>Vẽ đồ thị 2D/3D, export</td><td>Biểu đồ chất lượng báo cáo</td></tr>
+            <tr><td>4</td><td>Điều khiển luồng: if, for, while; function</td><td>Cấu trúc chương trình modul hoá</td></tr>
+            <tr><td>5</td><td>Xử lý dữ liệu &amp; tín hiệu (lọc, FFT)</td><td>Phân tích nhanh chuỗi thời gian</td></tr>
+            <tr><td>6</td><td>Tối ưu hoá &amp; fitting</td><td>Ước lượng tham số, đường cong</td></tr>
+            <tr><td>7</td><td>App Designer</td><td>App GUI đơn giản dùng nội bộ</td></tr>
+            <tr><td>8</td><td>Giới thiệu Simulink &amp; Project</td><td>Mini‑project tổng hợp + báo cáo</td></tr>
+          </tbody>
+        </table>
+        <p class="notice" style="margin-top:12px">Yêu cầu: Laptop cài MATLAB R2020a trở lên (khuyến nghị bản mới). Có thể hỗ trợ cài đặt trước buổi 1.</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Tài nguyên &amp; mẫu bài tập</h3>
+        <details open>
+          <summary>Template báo cáo &amp; Live Script</summary>
+          <ul>
+            <li>📄 <em>report_template.docx</em></li>
+            <li>🧪 <em>lab01_intro.mlx</em></li>
+            <li>📊 <em>plot_starter.m</em></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Mini‑projects gợi ý</summary>
+          <ul>
+            <li>Phân tích tín hiệu rung (FFT, lọc)</li>
+            <li>Vẽ bản đồ nhiệt dữ liệu cảm biến</li>
+            <li>Fitting đường cong lực‑biến dạng</li>
+            <li>Ứng dụng App Designer: tool chuyển đổi đơn vị</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Chuẩn đầu ra</summary>
+          <ul>
+            <li>Viết script/function đúng chuẩn</li>
+            <li>Vẽ đồ thị đẹp, có thuyết minh</li>
+            <li>Xử lý &amp; trực quan hóa dữ liệu thực</li>
+            <li>Triển khai một app GUI đơn giản</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỊCH & HỌC PHÍ -->
+  <section id="lich-hoc" class="container">
+    <h2>Lịch học &amp; học phí</h2>
+    <div class="grid grid-2">
+      <div class="card" style="padding:18px">
+        <h3>Lịch dự kiến</h3>
+        <div class="search">
+          <input id="searchInput" placeholder="Tìm theo buổi/chủ đề…" />
+          <button onclick="filterRows()">Tìm</button>
+        </div>
+        <table class="table" id="scheduleTable" style="margin-top:10px">
+          <thead><tr><th>Buổi</th><th>Ngày</th><th>Giờ</th><th>Chủ đề</th><th>Hình thức</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Thứ 7</td><td>08:00–11:00</td><td>Nhập môn &amp; Live Script</td><td>Trực tiếp</td></tr>
+            <tr><td>2</td><td>CN</td><td>08:00–11:00</td><td>Ma trận &amp; vector hóa</td><td>Trực tiếp</td></tr>
+            <tr><td>3</td><td>Thứ 3</td><td>19:00–21:30</td><td>Vẽ đồ thị</td><td>Online</td></tr>
+            <tr><td>4</td><td>Thứ 5</td><td>19:00–21:30</td><td>Cấu trúc lập trình</td><td>Online</td></tr>
+            <tr><td>5</td><td>Thứ 7</td><td>08:00–11:00</td><td>Xử lý tín hiệu</td><td>Trực tiếp</td></tr>
+            <tr><td>6</td><td>CN</td><td>08:00–11:00</td><td>Tối ưu &amp; fitting</td><td>Trực tiếp</td></tr>
+            <tr><td>7</td><td>Thứ 3</td><td>19:00–21:30</td><td>App Designer</td><td>Online</td></tr>
+            <tr><td>8</td><td>Thứ 5</td><td>19:00–21:30</td><td>Simulink &amp; Project</td><td>Online</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:8px">Ghi chú: Lịch có thể điều chỉnh theo lớp thực tế.</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Học phí</h3>
+        <table class="table">
+          <thead><tr><th>Gói</th><th>Mô tả</th><th>Học phí</th></tr></thead>
+          <tbody>
+            <tr><td>Chuẩn</td><td>8 buổi, tài liệu, bài tập</td><td>—</td></tr>
+            <tr><td>Nâng cao</td><td>+2 buổi mentoring Project</td><td>—</td></tr>
+            <tr><td>Doanh nghiệp</td><td>Tuỳ biến theo yêu cầu</td><td>Liên hệ</td></tr>
+          </tbody>
+        </table>
+        <p class="notice">Tặng chứng chỉ hoàn thành &amp; thư giới thiệu (theo năng lực).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIẢNG VIÊN -->
+  <section id="giang-vien" class="container">
+    <h2>Giảng viên &amp; hỗ trợ</h2>
+    <div class="grid grid-2">
+      <div class="card" style="padding:18px">
+        <h3>Giảng viên chính</h3>
+        <p class="muted">Kinh nghiệm giảng dạy MATLAB cho sinh viên kỹ thuật, cơ học, hàng không; đã triển khai nhiều ứng dụng phân tích tín hiệu, tối ưu hoá, mô phỏng.</p>
+        <ul>
+          <li>💼 Nghiên cứu &amp; tư vấn các dự án kỹ thuật</li>
+          <li>📚 Giáo trình &amp; tài liệu tự biên soạn</li>
+          <li>🧑‍💻 Hỗ trợ cài đặt &amp; môi trường làm việc</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Hỗ trợ học tập</h3>
+        <ul>
+          <li>Nhóm Zalo/Teams trao đổi tài liệu &amp; Q&amp;A</li>
+          <li>Kho bài tập mẫu &amp; test nhanh sau mỗi buổi</li>
+          <li>Chấm project &amp; phản hồi chi tiết</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="container">
+    <h2>FAQ — Câu hỏi thường gặp</h2>
+    <details>
+      <summary>Tôi chưa biết gì về MATLAB, có theo kịp không?</summary>
+      <p>Hoàn toàn được. Khoá học bắt đầu từ các khái niệm cơ bản nhất và kèm bài tập có lời giải.</p>
+    </details>
+    <details>
+      <summary>Khóa học dùng phiên bản MATLAB nào?</summary>
+      <p>Khuyến nghị R2020a trở lên; nếu bạn đã có bản mới hơn thì vẫn tương thích.</p>
+    </details>
+    <details>
+      <summary>Có cấp chứng chỉ hoàn thành không?</summary>
+      <p>Có, khi bạn hoàn thành đầy đủ các bài tập và project cuối khóa.</p>
+    </details>
+  </section>
+
+  <!-- ĐĂNG KÝ -->
+  <section id="dang-ky" class="container">
+    <h2>Đăng ký khoá học</h2>
+    <div class="enroll">
+      <form class="card" style="padding:18px" onsubmit="return submitForm(event)">
+        <div class="row">
+          <div>
+            <label>Họ và tên</label>
+            <input required placeholder="Nguyễn Văn A" name="name" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input required type="email" placeholder="email@domain.com" name="email" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Số điện thoại</label>
+            <input required placeholder="09xx xxx xxx" name="phone" />
+          </div>
+          <div>
+            <label>Hình thức học</label>
+            <select name="mode">
+              <option>Trực tiếp</option>
+              <option>Online</option>
+              <option>Hybrid</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Nhu cầu đặc biệt (nếu có)</label>
+          <textarea rows="4" placeholder="Ví dụ: cần thêm buổi App Designer cho đề tài của tôi…" name="note"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:12px">
+          <button class="btn" type="submit">Gửi đăng ký</button>
+          <button class="btn alt" type="reset">Làm lại</button>
+        </div>
+        <p id="formMsg" class="muted" style="margin-top:10px"></p>
+      </form>
+      <div class="card" style="padding:18px">
+        <h3>Liên hệ</h3>
+        <p class="muted">Có câu hỏi? Hãy liên hệ để được tư vấn lộ trình phù hợp.</p>
+        <ul>
+          <li>📧 Email: <a href="mailto:contact@example.com">contact@example.com</a></li>
+          <li>📞 Điện thoại/Zalo: <a href="tel:+84900000000">+84 90 000 0000</a></li>
+          <li>🏫 Địa điểm: Cơ sở đào tạo — Phòng Lab Máy tính</li>
+        </ul>
+        <p class="notice">Đăng ký nhóm (&ge;3): giảm 10–15% tuỳ thời điểm.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap">
+      <div>© 2025 MATLAB Training. Made with ❤ cho cộng đồng kỹ thuật.</div>
+      <div>
+        <a href="#muc-tieu">Mục tiêu</a> ·
+        <a href="#chuong-trinh">Chương trình</a> ·
+        <a href="#lich-hoc">Lịch học</a> ·
+        <a href="#dang-ky">Đăng ký</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterRows(){
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#scheduleTable tbody tr');
+      rows.forEach(tr=>{
+        const text = tr.innerText.toLowerCase();
+        tr.style.display = text.includes(q)?'':'none';
+      });
+    }
+    function submitForm(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = document.getElementById('formMsg');
+      msg.textContent = 'Đã nhận đăng ký cho ' + (data.name||'bạn') + '. Chúng tôi sẽ liên hệ sớm qua ' + (data.email||'email đã cung cấp') + '.';
+      msg.style.color = '#cfe6ff';
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
